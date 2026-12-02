@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Camra — logiciels pour Windows</title>
+<meta name="description" content="Téléchargez Camra Voice, Camra Software, Auto Clic, HWID Checker, Camra's Tool et Montage Studio. Gratuits, pour Windows 10 et 11.">
+<link rel="icon" href="voicemod.ico">
+<style>
+  :root {
+    --bg: #0d0f14; --bg2: #161a22; --card: rgba(255,255,255,.055); --line: rgba(255,255,255,.10);
+    --text: #f2f4f8; --muted: rgba(242,244,248,.62); --blue: #0a84ff; --radius: 18px;
+    color-scheme: dark;
+  }
+  @media (prefers-color-scheme: light) {
+    :root { --bg: #f3f4f7; --bg2: #e7e9ef; --card: rgba(255,255,255,.78); --line: rgba(0,0,0,.08);
+            --text: #15171c; --muted: rgba(21,23,28,.62); color-scheme: light; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; color: var(--text);
+    font: 16px/1.5 "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+    background:
+      radial-gradient(900px 500px at 10% -10%, rgba(10,132,255,.22), transparent 60%),
+      radial-gradient(800px 500px at 100% 0%, rgba(191,90,242,.18), transparent 60%),
+      linear-gradient(var(--bg), var(--bg2));
+    background-attachment: fixed;
+  }
+  main { max-width: 1080px; margin: 0 auto; padding: 56px 20px 40px; }
+  header h1 { font-size: clamp(30px, 5vw, 44px); line-height: 1.1; margin: 0 0 10px; letter-spacing: -.02em; }
+  header p { margin: 0; color: var(--muted); max-width: 640px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; margin-top: 36px; }
+  .card {
+    display: flex; flex-direction: column; gap: 12px; padding: 22px;
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    backdrop-filter: blur(24px) saturate(160%); -webkit-backdrop-filter: blur(24px) saturate(160%);
+    scroll-margin-top: 20px;
+  }
+  .card:target { outline: 2px solid var(--blue); outline-offset: 3px; }
+  .top { display: flex; align-items: center; gap: 14px; }
+  .top img { width: 52px; height: 52px; border-radius: 12px; image-rendering: auto; }
+  .top h2 { margin: 0; font-size: 19px; letter-spacing: -.01em; }
+  .ver { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; min-height: 1.5em; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; flex: 1; }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 18px;
+    border-radius: 999px; font-weight: 600; font-size: 15px; text-decoration: none;
+    background: var(--blue); color: #fff; transition: filter .15s;
+  }
+  .btn:hover { filter: brightness(1.12); }
+  .btn:focus-visible, .link:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+  .btn.alt { background: transparent; color: var(--text); border: 1px solid var(--line); }
+  .link { color: var(--muted); font-size: 14px; text-decoration: none; }
+  .link:hover { color: var(--text); text-decoration: underline; }
+  .note { font-size: 13px; color: var(--muted); }
+  footer { margin-top: 44px; color: var(--muted); font-size: 14px; }
+  footer p { margin: 6px 0; }
+  code { font-family: "Cascadia Code", Consolas, monospace; font-size: .92em; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Logiciels Camra</h1>
+    <p>Gratuits, pour Windows 10 et 11. Chaque bouton télécharge toujours la dernière version, compilée par GitHub à partir du code public.</p>
+  </header>
+
+  <section class="grid" aria-label="Logiciels">
+    <article class="card" id="voicemod">
+      <div class="top"><img src="voicemod.ico" alt=""><div><h2>Camra Voice</h2><div class="ver" data-repo="voicemod"></div></div></div>
+      <p>Modificateur de voix en direct pour tes jeux et Discord : 13 voix, musique d'un programme dans ton micro, soundboard avec raccourcis, réduction de bruit IA.</p>
+      <div class="actions">
+        <a class="btn" href="https://github.com/camraa/voicemod/releases/latest/download/Camra-Voice-Setup.exe">Télécharger</a>
+        <a class="btn alt" href="https://github.com/camraa/voicemod/releases/latest/download/Camra-Voice.exe">Exe seul</a>
+        <a class="link" href="https://github.com/camraa/voicemod">Code</a>
+      </div>
+      <div class="note">L'installateur installe aussi VB-Cable (micro virtuel).</div>
+    </article>
+
+    <article class="card" id="macro">
+      <div class="top"><img src="macro.ico" alt=""><div><h2>Camra Software</h2><div class="ver" data-repo="macro"></div></div></div>
+      <p>Macros clavier, souris et molette : jusqu'à 1000 répétitions par seconde, séquences, modes maintenir / basculer / rafale, actives seulement dans les programmes choisis.</p>
+      <div class="actions">
+        <a class="btn" href="https://github.com/camraa/macro/releases/latest/download/Camra-Software-Setup.exe">Télécharger</a>
+        <a class="btn alt" href="https://github.com/camraa/macro/releases/latest/download/Camra-Software.exe">Exe seul</a>
+        <a class="link" href="https://github.com/camraa/macro">Code</a>
+      </div>
+    </article>
+
+    <article class="card" id="autoclicker">
+      <div class="top"><img src="autoclicker.ico" alt=""><div><h2>Auto Clic</h2><div class="ver" data-repo="autoclicker"></div></div></div>
+      <p>Cliqueur automatique : boutons à position fixe ou détectés à l'écran (image et texte), macro anti-AFK, alertes et télécommande depuis ton téléphone.</p>
+      <div class="actions">
+        <a class="btn" href="https://github.com/camraa/autoclicker/releases/latest/download/AutoClic-client.exe">Télécharger</a>
+        <a class="link" href="https://github.com/camraa/autoclicker">Code</a>
+      </div>
+      <div class="note">Un seul fichier, rien à installer.</div>
+    </article>
+
+    <article class="card" id="hwidchecker">
+      <div class="top"><img src="hwidchecker.ico" alt=""><div><h2>HWID Checker</h2><div class="ver" data-repo="hwidchecker"></div></div></div>
+      <p>Tous les identifiants matériels de ton PC (carte mère, disques, GPU, MAC, TPM), la sécurité de Windows et les pilotes à mettre à jour. Lecture seule.</p>
+      <div class="actions">
+        <a class="btn" href="https://github.com/camraa/hwidchecker/releases/latest/download/HWID-Checker.exe">Télécharger</a>
+        <a class="link" href="https://github.com/camraa/hwidchecker">Code</a>
+      </div>
+      <div class="note">Un seul fichier, rien à installer.</div>
+    </article>
+
+    <article class="card" id="dma">
+      <div class="top"><img src="dma.png" alt=""><div><h2>Camra's Tool</h2><div class="ver" data-repo="dma"></div></div></div>
+      <p>Speedtest, diagnostic et flash de cartes DMA (FT601 / LeechCore). Le lanceur garde l'outil à jour tout seul.</p>
+      <div class="actions">
+        <a class="btn" href="https://github.com/camraa/dma/releases/latest/download/Camras-Tool-Lanceur.exe">Télécharger</a>
+        <a class="link" href="https://github.com/camraa/dma">Code</a>
+      </div>
+    </article>
+
+    <article class="card" id="montage-studio">
+      <div class="top"><img src="montage-studio.png" alt=""><div><h2>Montage Studio</h2><div class="ver" data-repo="montage-studio"></div></div></div>
+      <p>Montage automatique de tes recs Fortnite (Cup, Ranked, Box Fight, 1v1) : détection des moments forts, musique, Shorts. Se met à jour tout seul.</p>
+      <div class="actions">
+        <a class="btn" href="https://github.com/camraa/montage-studio/releases/tag/installateur">Télécharger</a>
+        <a class="link" href="https://github.com/camraa/montage-studio">Code</a>
+      </div>
+      <div class="note">Carte NVIDIA conseillée. Sur la page : version NVIDIA (3 fichiers à mettre dans le même dossier) ou version sans NVIDIA (un seul fichier).</div>
+    </article>
+  </section>
+
+  <footer>
+    <p>Les exe ne sont pas signés : au premier lancement, Windows peut afficher « Windows a protégé votre ordinateur ». Clique sur <b>Informations complémentaires</b> puis <b>Exécuter quand même</b>.</p>
+    <p>Chaque Release contient un fichier <code>SHA256.txt</code> pour vérifier que le fichier téléchargé n'a pas été modifié.</p>
+  </footer>
+</main>
+<script>
+  // Numéro de la dernière version (API publique de GitHub). Sans réponse, la carte reste sans numéro.
+  document.querySelectorAll('.ver[data-repo]').forEach(function (el) {
+    var repo = el.getAttribute('data-repo');
+    fetch('https://api.github.com/repos/camraa/' + repo + '/releases/latest', { headers: { Accept: 'application/vnd.github+json' } })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        if (!j || !j.tag_name) return;
+        var m = /(\d+\.\d+\.\d+)/.exec(j.tag_name);
+        var d = j.published_at ? new Date(j.published_at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+        el.textContent = (m ? 'Version ' + m[1] : j.name || '') + (d ? ' · ' + d : '');
+      })
+      .catch(function () {});
+  });
+</script>
+</body>
+</html>
