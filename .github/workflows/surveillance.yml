@@ -1,0 +1,43 @@
+# Contrôle de camra.fr depuis l'extérieur, toutes les 15 minutes. Les autres alertes partent du Raspberry Pi :
+# s'il est éteint ou sans Internet, elles se taisent avec lui. Celle-ci reste.
+# Message Discord (salon staff) à la panne, puis au retour : secret DISCORD_ALERT_WEBHOOK du dépôt.
+# Pendant une panne, le contrôle est rouge, donc GitHub envoie aussi un e-mail.
+# GitHub coupe un horaire après 60 jours sans commit sur un dépôt public : onglet Actions → « Enable workflow ».
+name: surveillance
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+permissions:
+  actions: read
+concurrency: surveillance
+jobs:
+  camra:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: camra.fr répond
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WEBHOOK: ${{ secrets.DISCORD_ALERT_WEBHOOK }}
+          REPO: ${{ github.repository }}
+        run: |
+          # en panne = pas de réponse ou erreur 5xx, trois fois en deux minutes ; un 403 de Cloudflare prouve qu'il répond, pas que le Pi est en panne
+          down() { case "$(curl -s -o /dev/null -m 20 -w '%{http_code}' "$1" || true)" in 000|5??) return 0 ;; esac; return 1; }
+          broken() { for i in 1 2 3; do down "$1" || return 1; [ "$i" = 3 ] || sleep 60; done; }
+          say() {
+            [ -n "$WEBHOOK" ] || { echo "::warning::secret DISCORD_ALERT_WEBHOOK absent : pas de message Discord"; return 0; }
+            jq -n --arg c "$1" '{content: $c, allowed_mentions: {parse: []}}' | curl -sS -f -m 20 -o /dev/null -H 'Content-Type: application/json' -d @- "$WEBHOOK" \
+              || echo "::warning::message Discord refusé"
+          }
+          before="$(gh api "repos/$REPO/actions/workflows/surveillance.yml/runs?status=completed&per_page=1" --jq '.workflow_runs[0].conclusion // "success"' || echo success)"
+          list=""
+          broken https://camra.fr/ && list="le site"
+          broken https://camra.fr/api/status/history && list="${list:+$list et }l’API"
+          if [ -n "$list" ]; then
+            echo "En panne : $list"
+            [ "$before" = failure ] || say "🔴 **Camra ne répond plus, vu de l’extérieur** : $list. Si aucun message du watchdog n’arrive, le Pi est sans doute éteint ou sans Internet."
+            exit 1
+          fi
+          echo "Tout répond."
+          [ "$before" != failure ] || say "✅ **Camra répond de nouveau, vu de l’extérieur.**"
